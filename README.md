@@ -135,9 +135,9 @@ Déposer le lien du dépôt GitLab dans le devoir Moodle avant l’échéance an
 
 ## TODO
 
-- [ ] Environnement Python : Dépendances installées dans le venv et calcul vérifié.
-- [ ] Images Docker avec Dockerfiles : Les trois images se construisent et lancent les services.
-- [ ] Déploiement Compose : Les quatre services fonctionnent : calcul et historique accessibles depuis React.
-- [ ] Réseaux et port : Deux réseaux conformes, ports adaptés et communications vérifiées.
-- [ ] Persistance de donne : Historique conservé
+- [x] Environnement Python : Dépendances installées dans le venv et calcul vérifié.
+- [x] Images Docker avec Dockerfiles : Les trois images se construisent et lancent les services.
+- [x] Déploiement Compose : Les quatre services fonctionnent : calcul et historique accessibles depuis React.
+- [x] Réseaux et port : Deux réseaux conformes, ports adaptés et communications vérifiées.
+- [x] Persistance de donne : Historique conservé
 - [ ] Dépôt et README : Fichiers attendus présents ; README permettant de relancer et vérifier l’application.
