@@ -1,5 +1,7 @@
 # EcoTrack Analytics
 
+> @author: Lucas Contreras Hodapp - Groupe B
+
 Une organisation souhaite analyser des séries de mesures et conserver les résultats. Depuis une page React, l’utilisateur lance un calcul. L’API Node.js demande au service Python de calculer la moyenne et le maximum, puis enregistre le résultat dans PostgreSQL. La page affiche le résultat et l’historique.
 
 ```mermaid
@@ -30,7 +32,7 @@ Le JavaScript React s’exécute dans le navigateur. Le conteneur frontend sert 
 Windows PowerShell :
 
 ```powershell
-py -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
@@ -46,7 +48,7 @@ Puis :
 ```bash
 python -m pip install -r requirements.txt
 python -c "import sys; print(sys.executable)"
-python app.py
+python worker/app.py
 ```
 
 Le chemin Python doit contenir .venv. Ouvrir http://localhost:8000/health : résultat attendu {"status":"ok"}.
@@ -54,9 +56,29 @@ Le chemin Python doit contenir .venv. Ouvrir http://localhost:8000/health : rés
 
 ### 3. Créer les images
 
+```bash
+docker build -f dockerfile --target frontend -t ecotrack-frontend .
+docker build -f dockerfile --target api -t ecotrack-api .
+docker build -f dockerfile --target worker -t ecotrack-worker .
+```
+
 ### 4. Configurer Compose
 
 ### 5. Ajouter le secret
+
+Windows PowerShell :
+
+```bash
+echo "mO2pace_" > db_password.txt
+```
+
+Linux ou macOS :
+
+```bash
+printf 'mO2pace_' > db_password.txt
+```
+
+
 
 ### 6. Lancer et vérifier
 
@@ -82,12 +104,15 @@ docker compose logs frontend
 
 ### 7. Compléter le dépôt et remettre
 
-Inclure le code fourni, les trois Dockerfiles, les .dockerignore, compose.yaml, requirements.txt, .gitignore et ce README complété.
+Inclure le code fourni, le Dockerfile multi-cibles, le .dockerignore, compose.yaml, requirements.txt, .gitignore et ce README complété.
 
 Ajouter ici :
 
 - Les noms du binôme et le groupe.
+> Lucas Contreras Hodapp - groupe B
 - Vos commandes de lancement et d’arrêt.
+
+
 - Vos preuves : commande ou action, résultat observé et explication.
 - Les vérifications du calcul, de la persistance, des réseaux et du secret.
 
@@ -105,3 +130,14 @@ Déposer le lien du dépôt GitLab dans le devoir Moodle avant l’échéance an
 | api | GET /status | Vérifier PostgreSQL et worker |
 | api | POST /analyze | Calculer via Python et enregistrer |
 | api | GET /history | Lire les 50 derniers résultats |
+
+---
+
+## TODO
+
+- [ ] Environnement Python : Dépendances installées dans le venv et calcul vérifié.
+- [ ] Images Docker avec Dockerfiles : Les trois images se construisent et lancent les services.
+- [ ] Déploiement Compose : Les quatre services fonctionnent : calcul et historique accessibles depuis React.
+- [ ] Réseaux et port : Deux réseaux conformes, ports adaptés et communications vérifiées.
+- [ ] Persistance de donne : Historique conservé
+- [ ] Dépôt et README : Fichiers attendus présents ; README permettant de relancer et vérifier l’application.

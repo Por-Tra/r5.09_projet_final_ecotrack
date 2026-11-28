@@ -1,0 +1,56 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: ecotrack-db
+    restart: always
+    environment:
+      POSTGRES_USER: ecotrack_user
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+      POSTGRES_DB: ecotrack_db
+    env_file:
+      - .env
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - ecotrack-network
+    secrets:
+      - db_password
+
+  worker:
+    image: ecotrack-worker
+    container_name: ecotrack-worker
+    restart: always
+    env_file:
+      - .env
+    networks:
+      - ecotrack-network
+
+  api:
+    image: ecotrack-api
+    container_name: ecotrack-api
+    restart: always
+    env_file:
+      - .env
+    depends_on:
+      - db
+      - worker
+    networks:
+      - ecotrack-network
+
+  frontend:
+    image: ecotrack-frontend
+    container_name: ecotrack-frontend
+    restart: always
+    ports:
+      - "3000:3000"
+    networks:
+      - ecotrack-network
+
+volumes:
+  db_data:
+networks:
+  ecotrack-network:
+    driver: bridge
+secrets:
+  db_password:
+    file: ./db_password.txt

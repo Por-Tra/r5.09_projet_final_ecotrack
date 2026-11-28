@@ -1,5 +1,0 @@
-.git
-.venv
-**/node_modules
-**/.env
-**/db_password.txt
