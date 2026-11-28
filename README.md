@@ -56,20 +56,32 @@ Le chemin Python doit contenir .venv. Ouvrir http://localhost:8000/health : rés
 
 ### 3. Créer les images
 
+Depuis la racine du projet :
+
 ```bash
-docker build -f dockerfile --target frontend -t ecotrack-frontend .
-docker build -f dockerfile --target api -t ecotrack-api .
-docker build -f dockerfile --target worker -t ecotrack-worker .
+docker build -f frontend/dockerfile -t ecotrack-frontend ./frontend
+docker build -f api/dockerfile -t ecotrack-api ./api
+docker build -f worker/dockerfile -t ecotrack-worker ./worker
+```
+
+Ou construire les trois images avec Compose :
+
+```bash
+docker compose build
 ```
 
 ### 4. Configurer Compose
 
+Le fichier `compose.yaml` définit les quatre services, les deux réseaux `frontend` et `backend`, le volume `db_data` et le secret partagé entre `db` et `api`. Seuls les ports 3000 et 5000 sont publiés.
+
 ### 5. Ajouter le secret
+
+Avant le premier lancement, créer le fichier `db_password.txt`.
 
 Windows PowerShell :
 
-```bash
-echo "mO2pace_" > db_password.txt
+```powershell
+Set-Content db_password.txt 'mO2pace_' -Encoding ascii -NoNewline
 ```
 
 Linux ou macOS :
@@ -78,11 +90,9 @@ Linux ou macOS :
 printf 'mO2pace_' > db_password.txt
 ```
 
-
-
 ### 6. Lancer et vérifier
 
-À la racine, après création des fichiers Docker :
+À la racine du projet :
 
 ```bash
 docker compose config -q
@@ -90,10 +100,9 @@ docker compose up -d --build
 docker compose ps -a
 ```
 
-Ouvrir http://localhost:3000 pour l’interface et http://localhost:5000/status pour vérifier les trois services backend.
+Ouvrir http://localhost:3000 pour l’interface et http://localhost:5000/status pour vérifier le backend : `api`, `db` et `worker` doivent être à `ok`.
 
-
-Si nécessaire :
+Consulter les logs si nécessaire :
 
 ```bash
 docker compose logs api
@@ -101,6 +110,20 @@ docker compose logs worker
 docker compose logs db
 docker compose logs frontend
 ```
+
+Arrêter les conteneurs en conservant les données :
+
+```bash
+docker compose down
+```
+
+Arrêter et supprimer aussi les données PostgreSQL :
+
+```bash
+docker compose down -v
+```
+
+Les commandes et résultats des tests sont dans [EVIDENCE.md](EVIDENCE.md).
 
 ### 7. Compléter le dépôt et remettre
 
@@ -112,13 +135,11 @@ Ajouter ici :
 > Lucas Contreras Hodapp - groupe B
 - Vos commandes de lancement et d’arrêt.
 
-
 - Vos preuves : commande ou action, résultat observé et explication.
 - Les vérifications du calcul, de la persistance, des réseaux et du secret.
 
 Exclure db_password.txt, .env, .venv et node_modules. Après un nouveau clonage, un lecteur doit pouvoir recréer le secret et démarrer l’application.
 
-Déposer le lien du dépôt GitLab dans le devoir Moodle avant l’échéance annoncée. Donner accès à l’enseignante.
 
 ### Endpoints fournis
 
@@ -140,4 +161,4 @@ Déposer le lien du dépôt GitLab dans le devoir Moodle avant l’échéance an
 - [x] Déploiement Compose : Les quatre services fonctionnent : calcul et historique accessibles depuis React.
 - [x] Réseaux et port : Deux réseaux conformes, ports adaptés et communications vérifiées.
 - [x] Persistance de donne : Historique conservé
-- [ ] Dépôt et README : Fichiers attendus présents ; README permettant de relancer et vérifier l’application.
+- [x] Dépôt et README : Fichiers attendus présents ; README permettant de relancer et vérifier l’application.
