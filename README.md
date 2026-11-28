@@ -104,7 +104,7 @@ docker compose logs frontend
 
 ### 7. Compléter le dépôt et remettre
 
-Inclure le code fourni, le Dockerfile multi-cibles, le .dockerignore, compose.yaml, requirements.txt, .gitignore et ce README complété.
+Inclure le code fourni, les trois Dockerfiles, les .dockerignore, compose.yaml, requirements.txt, .gitignore et ce README complété.
 
 Ajouter ici :
 
