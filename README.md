@@ -46,7 +46,7 @@ source .venv/bin/activate
 Puis :
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r worker/requirements.txt
 python -c "import sys; print(sys.executable)"
 python worker/app.py
 ```
@@ -123,22 +123,38 @@ Arrêter et supprimer aussi les données PostgreSQL :
 docker compose down -v
 ```
 
-Les commandes et résultats des tests sont dans [EVIDENCE.md](EVIDENCE.md).
-
 ### 7. Compléter le dépôt et remettre
 
-Inclure le code fourni, les trois Dockerfiles, les .dockerignore, compose.yaml, requirements.txt, .gitignore et ce README complété.
+Inclure le code fourni, les trois Dockerfiles, les `.dockerignore`, `compose.yaml`, `worker/requirements.txt`, `.gitignore`, `EVIDENCE.md` et ce README complété.
 
 Ajouter ici :
 
 - Les noms du binôme et le groupe.
+
 > Lucas Contreras Hodapp - groupe B
+
 - Vos commandes de lancement et d’arrêt.
 
+```bash
+docker compose up -d --build
+docker compose down
+```
+
+Pour supprimer aussi les données PostgreSQL :
+
+```bash
+docker compose down -v
+```
+
 - Vos preuves : commande ou action, résultat observé et explication.
+
+Les commandes, résultats et explications des tests sont dans [EVIDENCE.md](EVIDENCE.md).
+
 - Les vérifications du calcul, de la persistance, des réseaux et du secret.
 
-Exclure db_password.txt, .env, .venv et node_modules. Après un nouveau clonage, un lecteur doit pouvoir recréer le secret et démarrer l’application.
+Pour `[10,20,30]`, la moyenne est `20` et le maximum `30`. L’analyse est enregistrée et reste présente après recréation des conteneurs. L’API utilise les deux réseaux ; seuls les ports 3000 et 5000 sont publiés. Le secret est présent dans `db` et `api`.
+
+Exclure `db_password.txt`, `.env`, `.venv` et `node_modules`. Après un nouveau clonage, un lecteur doit pouvoir recréer le secret (section 5) et démarrer l’application (section 6).
 
 
 ### Endpoints fournis

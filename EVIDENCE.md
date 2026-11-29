@@ -36,7 +36,7 @@ Invoke-RestMethod -Uri http://localhost:5000/analyze -Method Post -ContentType '
 Invoke-RestMethod http://localhost:5000/history
 ```
 
-Résultat : `api`, `db` et `worker` à `ok`. Moyenne `20`, maximum `30`, analyse enregistrée dans l’historique.
+Résultat : `api`, `db` et `worker` à ok. Moyenne 20, maximum 30, analyse enregistrée dans l’historique.
 
 ## 4. Persistance
 
@@ -45,7 +45,7 @@ docker compose up -d --force-recreate --wait db api
 Invoke-RestMethod http://localhost:5000/history
 ```
 
-Résultat : l’analyse de test (id `9`) est toujours présente après recréation des conteneurs grâce au volume `db_data`.
+Résultat : l’analyse de test (id 9) est toujours présente après recréation des conteneurs grâce au volume db_data.
 
 ## 5. Réseaux et ports
 
@@ -55,7 +55,7 @@ docker network inspect r509_projet_final_ecotrack_backend --format '{{.Internal}
 docker compose ps
 ```
 
-Résultat : l’API est sur les deux réseaux, le backend est interne (`true`) et seuls les ports 3000 et 5000 sont publiés. Le préfixe du réseau dépend du nom du projet Compose.
+Résultat : l’API est sur les deux réseaux, le backend est interne (true) et seuls les ports 3000 et 5000 sont publiés. Le préfixe du réseau dépend du nom du projet Compose.
 
 ## 6. Secret
 
@@ -66,4 +66,4 @@ docker compose exec -T api test -s /run/secrets/db_password
 $LASTEXITCODE
 ```
 
-Résultat : code `0` dans les deux cas ; le secret est présent et non vide sans afficher le mot de passe.
+Résultat : code 0 dans les deux cas ; le secret est présent et non vide sans afficher le mot de passe.
