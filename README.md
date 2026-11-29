@@ -152,10 +152,7 @@ Les commandes, résultats et explications des tests sont dans [EVIDENCE.md](EVID
 
 - Les vérifications du calcul, de la persistance, des réseaux et du secret.
 
-Pour `[10,20,30]`, la moyenne est `20` et le maximum `30`. L’analyse est enregistrée et reste présente après recréation des conteneurs. L’API utilise les deux réseaux ; seuls les ports 3000 et 5000 sont publiés. Le secret est présent dans `db` et `api`.
-
-Exclure `db_password.txt`, `.env`, `.venv` et `node_modules`. Après un nouveau clonage, un lecteur doit pouvoir recréer le secret (section 5) et démarrer l’application (section 6).
-
+Pour `[10,20,30]`, la moyenne est 20 et le maximum 30. L’analyse est enregistrée et reste présente après recréation des conteneurs. L’API utilise les deux réseaux ; seuls les ports 3000 et 5000 sont publiés. Le secret est présent dans `db` et `api`.
 
 ### Endpoints fournis
 
